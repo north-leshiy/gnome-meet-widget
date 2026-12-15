@@ -1,3 +1,4 @@
+import {PACKAGE_VERSION} from 'resource:///org/gnome/shell/misc/config.js';
 import * as BoxPointer from 'resource:///org/gnome/shell/ui/boxpointer.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
@@ -9,6 +10,10 @@ import {Clock} from './lib/clock.js';
 import {MeetIndicator} from './ui/indicator.js';
 import {Reminders} from './ui/reminder.js';
 import {JoinShortcut} from './ui/joinShortcut.js';
+
+const CLOSE_WITHOUT_ANIMATION = Number.parseInt(PACKAGE_VERSION, 10) >= 51
+    ? {animate: false}
+    : BoxPointer.PopupAnimation.NONE;
 
 export default class MeetWidgetExtension extends Extension {
     enable() {
@@ -58,7 +63,7 @@ export default class MeetWidgetExtension extends Extension {
     // center or to the start of the right box; moving it means a new button.
     _addIndicator() {
         if (this._indicator) {
-            this._indicator.menu.close(BoxPointer.PopupAnimation.NONE);
+            this._indicator.menu.close(CLOSE_WITHOUT_ANIMATION);
             this._indicator.destroy();
         }
         this._indicator = new MeetIndicator({
@@ -79,7 +84,7 @@ export default class MeetWidgetExtension extends Extension {
         this._reminders.destroy();
         this._reminders = null;
         // An open menu would finish its closing animation on a destroyed actor.
-        this._indicator.menu.close(BoxPointer.PopupAnimation.NONE);
+        this._indicator.menu.close(CLOSE_WITHOUT_ANIMATION);
         this._indicator.destroy();
         this._indicator = null;
         this._store.destroy();

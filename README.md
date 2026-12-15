@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img alt="GNOME Shell 50" src="https://img.shields.io/badge/GNOME%20Shell-50-4a86cf?logo=gnome&logoColor=white">
+  <img alt="GNOME Shell 50 and 51" src="https://img.shields.io/badge/GNOME%20Shell-50%20%7C%2051-4a86cf?logo=gnome&logoColor=white">
   <img alt="License GPL-2.0-or-later" src="https://img.shields.io/badge/license-GPL--2.0--or--later-blue">
   <img alt="Languages" src="https://img.shields.io/badge/i18n-English%20%7C%20Russian-lightgrey">
 </p>
@@ -143,7 +143,7 @@ the left, in the center or on the right of the top bar.
 
 ## Install
 
-Requirements: GNOME Shell 50 and a Google account in *Settings → Online Accounts*
+Requirements: GNOME Shell 50 or 51 and a Google account in *Settings → Online Accounts*
 with **Calendar** turned on.
 
 ```bash
